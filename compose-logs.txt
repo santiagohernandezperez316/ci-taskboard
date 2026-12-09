@@ -1,0 +1,68 @@
+taskboard-ci-api  | info: TaskBoard.Api[0]
+taskboard-ci-api  |       Base de datos lista (intento 1).
+taskboard-ci-api  | info: Microsoft.Hosting.Lifetime[14]
+taskboard-ci-api  |       Now listening on: http://[::]:8080
+taskboard-ci-api  | info: Microsoft.Hosting.Lifetime[0]
+taskboard-ci-api  |       Application started. Press Ctrl+C to shut down.
+taskboard-ci-api  | info: Microsoft.Hosting.Lifetime[0]
+taskboard-ci-api  |       Hosting environment: Production
+taskboard-ci-api  | info: Microsoft.Hosting.Lifetime[0]
+taskboard-ci-api  |       Content root path: /app
+taskboard-ci-db   | The files belonging to this database system will be owned by user "postgres".
+taskboard-ci-db   | This user must also own the server process.
+taskboard-ci-db   | 
+taskboard-ci-db   | The database cluster will be initialized with locale "en_US.utf8".
+taskboard-ci-db   | The default database encoding has accordingly been set to "UTF8".
+taskboard-ci-db   | The default text search configuration will be set to "english".
+taskboard-ci-db   | 
+taskboard-ci-db   | Data page checksums are disabled.
+taskboard-ci-db   | 
+taskboard-ci-db   | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+taskboard-ci-db   | creating subdirectories ... ok
+taskboard-ci-db   | selecting dynamic shared memory implementation ... posix
+taskboard-ci-db   | selecting default max_connections ... 100
+taskboard-ci-db   | selecting default shared_buffers ... 128MB
+taskboard-ci-db   | selecting default time zone ... UTC
+taskboard-ci-db   | creating configuration files ... ok
+taskboard-ci-db   | running bootstrap script ... ok
+taskboard-ci-db   | sh: locale: not found
+taskboard-ci-db   | 2026-12-09 01:33:42.771 UTC [35] WARNING:  no usable system locales were found
+taskboard-ci-db   | performing post-bootstrap initialization ... ok
+taskboard-ci-db   | syncing data to disk ... ok
+taskboard-ci-db   | 
+taskboard-ci-db   | 
+taskboard-ci-db   | Success. You can now start the database server using:
+taskboard-ci-db   | 
+taskboard-ci-db   |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+taskboard-ci-db   | 
+taskboard-ci-db   | initdb: warning: enabling "trust" authentication for local connections
+taskboard-ci-db   | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+taskboard-ci-db   | waiting for server to start....2026-12-09 01:33:43.225 UTC [41] LOG:  starting PostgreSQL 16.15 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+taskboard-ci-db   | 2026-12-09 01:33:43.227 UTC [41] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+taskboard-ci-db   | 2026-12-09 01:33:43.235 UTC [44] LOG:  database system was shut down at 2026-12-09 01:33:43 UTC
+taskboard-ci-db   | 2026-12-09 01:33:43.239 UTC [41] LOG:  database system is ready to accept connections
+taskboard-ci-db   |  done
+taskboard-ci-db   | server started
+taskboard-ci-db   | CREATE DATABASE
+taskboard-ci-db   | 
+taskboard-ci-db   | 
+taskboard-ci-db   | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+taskboard-ci-db   | 
+taskboard-ci-db   | waiting for server to shut down....2026-12-09 01:33:43.360 UTC [41] LOG:  received fast shutdown request
+taskboard-ci-db   | 2026-12-09 01:33:43.361 UTC [41] LOG:  aborting any active transactions
+taskboard-ci-db   | 2026-12-09 01:33:43.362 UTC [41] LOG:  background worker "logical replication launcher" (PID 47) exited with exit code 1
+taskboard-ci-db   | 2026-12-09 01:33:43.363 UTC [42] LOG:  shutting down
+taskboard-ci-db   | 2026-12-09 01:33:43.364 UTC [42] LOG:  checkpoint starting: shutdown immediate
+taskboard-ci-db   | 2026-12-09 01:33:43.425 UTC [42] LOG:  checkpoint complete: wrote 926 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.010 s, sync=0.048 s, total=0.063 s; sync files=301, longest=0.003 s, average=0.001 s; distance=4283 kB, estimate=4283 kB; lsn=0/1925D68, redo lsn=0/1925D68
+taskboard-ci-db   | 2026-12-09 01:33:43.428 UTC [41] LOG:  database system is shut down
+taskboard-ci-db   |  done
+taskboard-ci-db   | server stopped
+taskboard-ci-db   | 
+taskboard-ci-db   | PostgreSQL init process complete; ready for start up.
+taskboard-ci-db   | 
+taskboard-ci-db   | 2026-12-09 01:33:43.478 UTC [1] LOG:  starting PostgreSQL 16.15 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+taskboard-ci-db   | 2026-12-09 01:33:43.478 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+taskboard-ci-db   | 2026-12-09 01:33:43.478 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+taskboard-ci-db   | 2026-12-09 01:33:43.481 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+taskboard-ci-db   | 2026-12-09 01:33:43.484 UTC [57] LOG:  database system was shut down at 2026-12-09 01:33:43 UTC
+taskboard-ci-db   | 2026-12-09 01:33:43.487 UTC [1] LOG:  database system is ready to accept connections
