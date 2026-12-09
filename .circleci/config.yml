@@ -1,0 +1,53 @@
+version: 2.1
+
+# Segundo servicio de CI en la nube (reemplaza a CodeShip).
+# Mismo flujo que Jenkins y GitHub Actions: scripts compartidos del repo.
+jobs:
+  build-test:
+    machine:
+      image: ubuntu-2404:current
+    steps:
+      - checkout
+      - run:
+          name: Restore, build y pruebas unitarias (.NET 8 en contenedor SDK)
+          command: bash scripts/ci-build-test.sh
+      - store_test_results:
+          path: tests/TaskBoard.Tests/TestResults
+
+  docker-integracion:
+    machine:
+      image: ubuntu-2404:current
+    environment:
+      API_PORT: "18080"
+    steps:
+      - checkout
+      - run:
+          name: Versiones
+          command: docker version && docker compose version
+      - run:
+          name: Build de la imagen
+          command: docker build -t ci-taskboard-api:circle-$CIRCLE_BUILD_NUM -f src/TaskBoard.Api/Dockerfile src/TaskBoard.Api
+      - run:
+          name: Prueba de integración api <-> db
+          command: CI_RUN_ID=circle-$CIRCLE_BUILD_NUM bash scripts/ci-integration-test.sh
+      - store_artifacts:
+          path: compose-logs.txt
+      - when:
+          condition:
+            equal: [ main, << pipeline.git.branch >> ]
+          steps:
+            - run:
+                name: Push a Docker Hub (solo main)
+                command: |
+                  echo "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_USER" --password-stdin
+                  docker tag ci-taskboard-api:circle-$CIRCLE_BUILD_NUM batodev12/ci-taskboard-api:circle-$CIRCLE_BUILD_NUM
+                  docker tag ci-taskboard-api:circle-$CIRCLE_BUILD_NUM batodev12/ci-taskboard-api:latest
+                  docker push batodev12/ci-taskboard-api:circle-$CIRCLE_BUILD_NUM
+                  docker push batodev12/ci-taskboard-api:latest
+
+workflows:
+  ci:
+    jobs:
+      - build-test
+      - docker-integracion:
+          requires: [build-test]
