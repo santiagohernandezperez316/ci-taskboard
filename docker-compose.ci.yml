@@ -1,0 +1,20 @@
+# Override para CI: mismo stack de la Entrega 1, pero aislado del entorno de desarrollo.
+# Sin esto, "down -v" del pipeline borraría el volumen taskboard-pgdata local
+# y los container_name fijos chocarían con los contenedores que tengas corriendo.
+# Uso: docker compose -f docker-compose.yml -f docker-compose.ci.yml up -d --build --wait
+name: taskboard-ci
+
+services:
+  db:
+    container_name: taskboard-ci-db
+  api:
+    container_name: taskboard-ci-api
+    image: ci-taskboard-api:ci
+
+networks:
+  taskboard-net:
+    name: taskboard-ci-net
+
+volumes:
+  pgdata:
+    name: taskboard-ci-pgdata

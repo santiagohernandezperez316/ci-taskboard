@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop, "feature/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  API_PORT: 18080
+  IMAGE: ghcr.io/${{ github.repository_owner }}/ci-taskboard-api
+
+jobs:
+  build-test:
+    name: Build y pruebas unitarias
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: "8.0.x"
+      - name: Restore, build, test
+        run: bash scripts/ci-build-test.sh
+      - name: Publicar resultados de pruebas
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: test-results
+          path: "**/TestResults/*"
+
+  docker:
+    name: Imagen Docker + integración api <-> db
+    needs: build-test
+    runs-on: ubuntu-latest
+    env:
+      CI_RUN_ID: gha-${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build de la imagen
+        run: docker build -t "$IMAGE:${{ github.sha }}" -f src/TaskBoard.Api/Dockerfile src/TaskBoard.Api
+      - name: Prueba de integración (docker compose)
+        run: bash scripts/ci-integration-test.sh
+      - name: Logs de contenedores
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: compose-logs
+          path: compose-logs.txt
+      - name: Push a GitHub Container Registry (solo main)
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          IMAGE_LC=$(echo "$IMAGE" | tr '[:upper:]' '[:lower:]')
+          docker tag "$IMAGE:${{ github.sha }}" "$IMAGE_LC:${{ github.sha }}"
+          docker tag "$IMAGE:${{ github.sha }}" "$IMAGE_LC:latest"
+          docker push "$IMAGE_LC:${{ github.sha }}"
+          docker push "$IMAGE_LC:latest"
