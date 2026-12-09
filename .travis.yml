@@ -1,0 +1,39 @@
+os: linux
+dist: jammy
+language: minimal          # .NET corre en Docker: no depende del soporte de C# de Travis
+services:
+  - docker
+
+env:
+  global:
+    - API_PORT=18080
+    - CI_RUN_ID=travis-$TRAVIS_BUILD_NUMBER
+    - COMPOSE_VERSION=v2.29.7
+
+before_install:
+  # Compose v2 fijo (se necesita "up --wait")
+  - mkdir -p ~/.docker/cli-plugins
+  - curl -fsSL "https://github.com/docker/compose/releases/download/${COMPOSE_VERSION}/docker-compose-linux-x86_64" -o ~/.docker/cli-plugins/docker-compose
+  - chmod +x ~/.docker/cli-plugins/docker-compose
+  - docker version
+  - docker compose version
+
+jobs:
+  include:
+    - stage: build-test
+      name: "Restore, build y pruebas unitarias (.NET 8 en contenedor SDK)"
+      script:
+        - bash scripts/ci-build-test.sh
+
+    - stage: docker
+      name: "Imagen Docker + prueba de integración api <-> db"
+      script:
+        - docker build -t ci-taskboard-api:travis-$TRAVIS_BUILD_NUMBER -f src/TaskBoard.Api/Dockerfile src/TaskBoard.Api
+        - bash scripts/ci-integration-test.sh
+      after_failure:
+        - cat compose-logs.txt || true
+
+notifications:
+  email:
+    on_success: never
+    on_failure: always
