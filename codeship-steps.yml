@@ -14,7 +14,7 @@
       tag: main
       type: push
       service: api
-      image_name: santiagohp/ci-taskboard-api
+      image_name: batodev12/ci-taskboard-api
       image_tag: "{{ .Branch }}-{{ .BuildID }}"
       registry: https://index.docker.io/v1/
       encrypted_dockercfg_path: dockercfg.encrypted

@@ -26,6 +26,8 @@ RUN curl -fsSL https://dot.net/v1/dotnet-install.sh -o /tmp/dotnet-install.sh \
  && rm /tmp/dotnet-install.sh \
  && dotnet --info
 
+ENV JENKINS_UC_DOWNLOAD_URL=https://archives.jenkins.io/plugins
+
 USER jenkins
 RUN jenkins-plugin-cli --plugins \
     workflow-aggregator git github github-branch-source docker-workflow \

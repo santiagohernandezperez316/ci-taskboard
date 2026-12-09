@@ -10,7 +10,7 @@ pipeline {
 
     environment {
         IMAGE_NAME     = 'ci-taskboard-api'
-        DOCKERHUB_REPO = 'santiagohp/ci-taskboard-api'   // ajustar a tu usuario de Docker Hub
+        DOCKERHUB_REPO = 'batodev12/ci-taskboard-api'   // ajustar a tu usuario de Docker Hub
         API_PORT       = '18080'                          // 8080 lo ocupa Jenkins
         CI_RUN_ID      = "jenkins-${env.BUILD_NUMBER}"
         DOTNET_CLI_TELEMETRY_OPTOUT = '1'

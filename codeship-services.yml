@@ -21,7 +21,7 @@ db:
 
 api:
   build:
-    image: santiagohp/ci-taskboard-api
+    image: batodev12/ci-taskboard-api
     context: src/TaskBoard.Api
     dockerfile: Dockerfile
   environment:
