@@ -1,0 +1,20 @@
+# CloudBees CodeShip Pro - pasos (ver nota en codeship-services.yml).
+- type: serial
+  steps:
+    - name: build-y-pruebas-unitarias
+      service: sdk
+      command: bash scripts/ci-build-test.sh
+
+    - name: integracion-api-db
+      service: smoke
+      # CodeShip no usa shell: se invoca sh -c explícitamente
+      command: -c 'for i in $(seq 1 30); do curl -fs http://api:8080/health && exit 0; echo "esperando api ($i/30)"; sleep 2; done; exit 1'
+
+    - name: push-docker-hub
+      tag: main
+      type: push
+      service: api
+      image_name: santiagohp/ci-taskboard-api
+      image_tag: "{{ .Branch }}-{{ .BuildID }}"
+      registry: https://index.docker.io/v1/
+      encrypted_dockercfg_path: dockercfg.encrypted
